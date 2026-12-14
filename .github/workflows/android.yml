@@ -33,6 +33,8 @@ jobs:
           mkdir -p www
           cp www-fallback.html www/index.html
           npx cap add android
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+          grep -n "versionCode\|versionName" android/app/build.gradle
           if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; else echo "::warning::google-services.json belum ada, login Google native belum bisa"; fi
           sed -i '/^ext {/a\    rgcfaIncludeGoogle = true' android/variables.gradle
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.CAMERA" />#' android/app/src/main/AndroidManifest.xml
