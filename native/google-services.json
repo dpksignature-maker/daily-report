@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1007253042115",
+    "project_id": "daily-report-dpk",
+    "storage_bucket": "daily-report-dpk.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1007253042115:android:2a1fc80afb65cc47658376",
+        "android_client_info": {
+          "package_name": "tech.dpk.dailyreportapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1007253042115-s270ule47cgisluspj88oiqbee32fo4b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "tech.dpk.dailyreportapp",
+            "certificate_hash": "5bb00eb330214e1832f4103a9a88f20d526717f3"
+          }
+        },
+        {
+          "client_id": "1007253042115-gr9tr25nbdqv0pu4j627mjuo46d4hkkn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxyHbANbjh1LYboD3VqE1OQcZSQDphblQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1007253042115-gr9tr25nbdqv0pu4j627mjuo46d4hkkn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
