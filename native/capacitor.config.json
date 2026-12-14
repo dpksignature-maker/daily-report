@@ -1,0 +1,18 @@
+{
+  "appId": "tech.dpk.dailyreportapp",
+  "appName": "Daily Report",
+  "webDir": "www",
+  "server": {
+    "url": "https://dpksignature-maker.github.io/daily-report/",
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#ffffff"
+  },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com"]
+    }
+  }
+}
