@@ -1,0 +1,42 @@
+rules_version = '2';
+// Aturan keamanan Daily Report:
+// - Pemilik outlet: akses penuh outlet miliknya.
+// - Karyawan (email ada di daftar "staff"): hanya laporan harian + kirim catatan edit.
+// - Anggaran, conclusion dan report edit hanya bisa dibaca pemilik.
+// - Perangkat login: tiap perangkat mencatat dirinya sendiri, hanya pemilik yang bisa mengeluarkan/menghapus.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function outletData(oid) { return get(/databases/$(database)/documents/outlets/$(oid)).data; }
+    function isOwner(oid) { return signedIn() && outletData(oid).owner == request.auth.uid; }
+    function isStaff(oid) { return signedIn() && myEmail() in outletData(oid).staff; }
+    function isMember(oid) { return isOwner(oid) || isStaff(oid); }
+
+    match /outlets/{oid} {
+      allow read: if signedIn() && (resource.data.owner == request.auth.uid || myEmail() in resource.data.staff);
+      allow create: if signedIn() && request.resource.data.owner == request.auth.uid && request.resource.data.staff is list;
+      allow update: if signedIn() && resource.data.owner == request.auth.uid && request.resource.data.owner == resource.data.owner;
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+
+      match /months/{ym} {
+        allow read, write: if isMember(oid);
+      }
+      match /keu/{ym} {
+        allow read, write: if isOwner(oid);
+      }
+      match /edits/{eid} {
+        allow create: if isMember(oid) && request.resource.data.by == request.auth.token.email;
+        allow read: if isOwner(oid);
+        allow delete: if isOwner(oid);
+        allow update: if false;
+      }
+      match /devices/{did} {
+        allow read: if isOwner(oid) || (isMember(oid) && resource.data.by == request.auth.token.email);
+        allow create: if isMember(oid) && request.resource.data.by == request.auth.token.email && request.resource.data.kicked == false;
+        allow update: if isOwner(oid) || (isMember(oid) && resource.data.by == request.auth.token.email && request.resource.data.by == resource.data.by && request.resource.data.kicked == resource.data.kicked);
+        allow delete: if isOwner(oid);
+      }
+    }
+  }
+}
