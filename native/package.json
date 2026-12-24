@@ -1,7 +1,7 @@
 {
   "name": "daily-report-native",
   "private": true,
-  "version": "1.13.0",
+  "version": "1.18.0",
   "description": "Daily Report by DPK.Tech - aplikasi Android native (Capacitor)",
   "dependencies": {
     "@capacitor/android": "^6.2.0",
@@ -13,6 +13,7 @@
     "firebase": "^10.12.2",
     "@capacitor/splash-screen": "^6.0.0",
     "@capacitor/app": "^6.0.0",
-    "@capacitor/device": "^6.0.0"
+    "@capacitor/device": "^6.0.0",
+    "@capacitor/local-notifications": "^6.0.0"
   }
 }

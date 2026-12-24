@@ -3,6 +3,7 @@ rules_version = '2';
 // - Pemilik outlet: akses penuh outlet miliknya.
 // - Karyawan (email ada di daftar "staff"): hanya laporan harian + kirim catatan edit.
 // - Anggaran, conclusion dan report edit hanya bisa dibaca pemilik.
+// - Order & invoice antar outlet: bisa dibaca/diubah anggota outlet pemesan dan outlet tujuan.
 // - Perangkat login: tiap perangkat mencatat dirinya sendiri, hanya pemilik yang bisa mengeluarkan/menghapus.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -37,6 +38,12 @@ service cloud.firestore {
         allow update: if isOwner(oid) || (isMember(oid) && resource.data.by == request.auth.token.email && request.resource.data.by == resource.data.by && request.resource.data.kicked == resource.data.kicked);
         allow delete: if isOwner(oid);
       }
+    }
+    match /orders/{id} {
+      allow read: if signedIn() && (isMember(resource.data.from) || isMember(resource.data.to));
+      allow create: if signedIn() && isMember(request.resource.data.from) && request.resource.data.orderAcc == request.auth.token.email;
+      allow update: if signedIn() && (isMember(resource.data.from) || isMember(resource.data.to)) && request.resource.data.from == resource.data.from && request.resource.data.to == resource.data.to;
+      allow delete: if signedIn() && (isOwner(resource.data.from) || isOwner(resource.data.to));
     }
   }
 }
